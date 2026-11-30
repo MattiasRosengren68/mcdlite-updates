@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17324d">
-  <title>MCDlite Help 2.27</title>
+  <title>MCDlite Help 2.28</title>
   <style>
     :root {
       color-scheme: light;
@@ -59,7 +59,7 @@
     <div class="wrap">
       <p class="eyebrow">Measurement · Calibration · Diagnostics</p>
       <h1>MCDlite Help</h1>
-      <p class="version">Guide for version <strong>2.27</strong></p>
+      <p class="version">Guide for version <strong>2.28</strong></p>
     </div>
   </header>
   <main class="wrap">
@@ -82,6 +82,7 @@
           <li>Save workspace changes with <strong>Workspace &gt; Save Workspace</strong> or <code>Ctrl+S</code>.</li>
           <li>In the workspace tree, double-click an experiment to start it. You can also right-click it and choose <strong>Start Experiment</strong>.</li>
         </ol>
+        <p>Hover over a source or its folder and file entries in the workspace tree to see the full path.</p>
         <div class="callout risk"><strong>Check the EPK:</strong> if the ECU software and A2L EPK do not match, stop and confirm that the A2L is correct for the connected ECU before continuing. Searching workspace sources may find a matching source. Ignore the mismatch only after confirming it is harmless.</div>
         <figure>
           <img src="assets/main_workspace.png" alt="MCDlite workspace showing the interface, experiment, and source trees">
@@ -93,11 +94,14 @@
         <ol>
           <li>Open <strong>Signal Assignment</strong> from the experiment toolbar or press <code>Insert</code>.</li>
           <li>Enter part of a name. Search runs as you type; press <code>Enter</code> to search immediately. Partial matches are included automatically. Use <code>*</code> for any number of characters or <code>?</code> for one character.</li>
+          <li>For an A2L source, choose an <strong>A2L function</strong> to limit results to its measurements and characteristics, including those of its sub-functions. Choose <strong>All functions</strong> to search the entire source.</li>
           <li>Measurements are shown by default. Check <strong>Characteristics</strong> to include characteristics too. With no type boxes checked, both measurements and all characteristic types are shown. Checking one or more type boxes filters to those characteristic types and omits measurements.</li>
           <li>Select the result rows to add and choose <strong>Apply</strong>. New measurements go to the first DAQ list by default; use the DAQ-list checkboxes in the right-hand table to change an assignment.</li>
         </ol>
         <p>Each DBC reference has its own CAN target. Select its source on the left to search decoded signals by message and signal name; DBC signals have one CAN assignment column rather than DAQ lists.</p>
-        <p>In the live CAN preview, select a message to inspect its signals. Choose <strong>PHYS</strong> for scaled values or <strong>RAW</strong> for unscaled values; the <strong>HEX</strong> checkbox displays raw values in hexadecimal. Out-of-range numeric signals are shown in red.</p>
+        <p>When previewing a CAN channel, the first message matching exactly one DBC in Sources selects that DBC for the preview. Matching uses the same CAN ID and J1939 rules as decoding. Shared or unknown messages do not select a DBC; if a DBC cannot be loaded, automatic selection is disabled. Experiment DBC references continue to use their assigned DBC.</p>
+        <p>In the live CAN preview, each hexadecimal data digit turns gray after one second without changing and returns to normal when it changes. Select a message to inspect its signals; signal rows also turn gray after one second without changing, while out-of-range numeric signals remain red. Choose <strong>PHYS</strong> for scaled values or <strong>RAW</strong> for unscaled values; the <strong>HEX</strong> checkbox displays raw values in hexadecimal.</p>
+        <p>A message row turns gray if no new message arrives within three times its last interval, with a minimum timeout of one second. The timeout starts after the second message establishes an interval; the row returns to normal when the message arrives again.</p>
         <p>The results table shows up to 1,000 matches. Refine the name or wildcard pattern when the result limit is reached. A dimmed result is already in another group or layer.</p>
         <p>Use the DAQ usage bars at the bottom of the dialog to check list capacity. Characteristics are added to the group rather than assigned to a DAQ list.</p>
         <figure>
@@ -142,7 +146,7 @@
         <h2>Video walkthroughs</h2>
         <p>Walkthrough recordings are hosted separately from the installer. Links for this version will appear here when available.</p>
       </section>
-      <footer>Help for MCDlite 2.27.</footer>
+      <footer>Help for MCDlite 2.28.</footer>
     </article>
   </main>
 </body>
