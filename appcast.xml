@@ -6,6 +6,12 @@
     <description>MCDlite release updates</description>
     <language>en</language>
     <item>
+      <title>MCDlite 2.29</title>
+      <pubDate>Thu, 03 Dec 2026 13:12:11 GMT</pubDate>
+      <sparkle:releaseNotesLink>https://github.com/MattiasRosengren68/mcdlite-updates/releases/tag/v2.29</sparkle:releaseNotesLink>
+      <enclosure url="https://github.com/MattiasRosengren68/mcdlite-updates/releases/download/v2.29/MCDlite-2.29-Release-Setup.exe" sparkle:version="2.29" sparkle:shortVersionString="2.29" length="6122829" type="application/octet-stream" />
+    </item>
+    <item>
       <title>MCDlite 2.28</title>
       <pubDate>Mon, 30 Nov 2026 14:52:03 GMT</pubDate>
       <sparkle:releaseNotesLink>https://github.com/MattiasRosengren68/mcdlite-updates/releases/tag/v2.28</sparkle:releaseNotesLink>
