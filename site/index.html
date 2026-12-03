@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17324d">
-  <title>MCDlite Help 2.29</title>
+  <title>MCDlite Help 2.30</title>
   <style>
     :root {
       color-scheme: light;
@@ -59,7 +59,7 @@
     <div class="wrap">
       <p class="eyebrow">Measurement · Calibration · Diagnostics</p>
       <h1>MCDlite Help</h1>
-      <p class="version">Guide for version <strong>2.29</strong></p>
+      <p class="version">Guide for version <strong>2.30</strong></p>
     </div>
   </header>
   <main class="wrap">
@@ -83,6 +83,11 @@
           <li>In the workspace tree, double-click an experiment to start it. You can also right-click it and choose <strong>Start Experiment</strong>.</li>
         </ol>
         <p>Hover over a source or its folder and file entries in the workspace tree to see the full path.</p>
+        <p>To disable diagnostics for a system, right-click it and choose <strong>Diagnostics &gt; Configure</strong>,
+          then clear <strong>Enable diagnostics</strong>. UDS actions, automatic DTC polling, and DM1 monitoring
+          are disabled for that system; CCP measurement and calibration remain available. Existing workspaces
+          have diagnostics enabled by default. A diagnostic request already in progress may finish.
+          Save the workspace to keep the setting.</p>
         <p>When an offline experiment has edited calibration data, closing it offers Save, Save As, Discard, or Cancel for each changed system. Save updates its configured S19; Save As exports a copy without changing the workspace source. Without a configured S19, Save asks for a filename and writes the edited data. When an edit falls inside an A2L MEMORY_REGION with a CHECKSUM_ADDRESS, a big-endian CRC32 of that region (unprogrammed bytes as 0xFF) is written to the checksum address.</p>
         <p>In the experiment preview, an &#8505; marker identifies signals used more than once within a layer, with the number of appearances in that layer shown alongside each signal. Collapsed groups and layers containing repeated signals also show the marker. Repetition is informational, not an error.</p>
         <p>To copy a signal name from the experiment preview, select it and press <code>Ctrl+C</code>, or right-click it and choose <strong>Copy signal name</strong>.</p>
@@ -149,7 +154,7 @@
         <h2>Video walkthroughs</h2>
         <p>Walkthrough recordings are hosted separately from the installer. Links for this version will appear here when available.</p>
       </section>
-      <footer>Help for MCDlite 2.29.</footer>
+      <footer>Help for MCDlite 2.30.</footer>
     </article>
   </main>
 </body>
