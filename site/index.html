@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17324d">
-  <title>MCDlite Help 2.38</title>
+  <title>MCDlite Help 2.39</title>
   <style>
     :root {
       color-scheme: light;
@@ -59,7 +59,7 @@
     <div class="wrap">
       <p class="eyebrow">Measurement Â· Calibration Â· Diagnostics</p>
       <h1>MCDlite Help</h1>
-      <p class="version">Guide for version <strong>2.38</strong></p>
+      <p class="version">Guide for version <strong>2.39</strong></p>
     </div>
   </header>
   <main class="wrap">
@@ -69,6 +69,7 @@
       <a href="#signals">Find and assign signals</a>
       <a href="#display">Display measurements</a>
       <a href="#record">Record data</a>
+      <a href="#mf4viewer">Standalone MF4 viewer</a>
       <a href="#shortcuts">Keyboard shortcuts</a>
       <a href="#videos">Video walkthroughs</a>
     </nav>
@@ -101,6 +102,48 @@
           <figcaption>The workspace tree lists available interfaces, experiments, and sources.</figcaption>
         </figure>
       </section>
+      <section id="mf4viewer">
+        <h2>Standalone MF4 viewer</h2>
+        <p>Choose <strong>Tools &gt; Open MF4 Viewer</strong>, then <strong>File &gt; Open MF4...</strong>
+          (<code>Ctrl+O</code>), or select a recent recording from the <strong>File</strong> menu.
+          Recent recordings are shared with the experiment plots.
+          The viewer opens in a separate window and needs only the MF4 file, not an experiment,
+          workspace sources, A2L, S19 or DBC. An open experiment can continue running unchanged.</p>
+        <p>Click <strong>Signals</strong> in the status bar (the same symbol as in experiments), or press
+           <strong>Insert</strong>, then filter the signal list in the dialog, select rows
+          by clicking rows or their checkboxes, and click <strong>OK</strong>.
+          Each click toggles only that signal; other checked signals are retained without Ctrl or Shift.
+          The recorded system appears in its own <strong>System</strong> column.
+          Click any column heading to sort, and click again to reverse the order.
+          Sorting and filtering retain checked signals; plot names and saved identifiers remain qualified.
+          The plot leaves a break when samples are separated by more than five times the signal's median
+          positive sample interval. At least three positive intervals are needed to infer gaps.
+          This replaces the viewer plot.
+          Selections are retained when filtering; cancelling leaves the plot unchanged.
+          Use the usual plot zoom, cursor, axis and copy-image controls. Y-axis dragging and scrolling work
+          immediately, including for constant signals, without an initial Y-axis Fit.
+          When cursors are hidden or outside the view, signal labels sit beside the last visible sample,
+          avoiding overlap and moving to its left when there is no room on the right.
+          Only one viewer can be open at a time;
+          opening it again brings the existing window forward. Its position, size and maximized state
+          are remembered between openings. The title bar shows the recording's full path;
+          the status bar keeps <strong>Signals</strong> and <strong>Cancel loading</strong> on the left and
+          recording information on the right. <strong>Cancel loading</strong> is available while an MF4 load
+          is in progress.</p>
+        <p>On closing, selected signals, colours, visibility, axis grouping/direction/limits,
+          stacked layout, legend column widths and the last recording are saved to
+          <code>mdfviewer.mcdview</code> in the current workspace folder (the current working folder
+          if no workspace is open). Reopening restores the setup and loads the last recording.
+          Recording paths are relative to that folder when possible.
+          Existing <code>mdfviewer.json</code> setups are loaded if the new file does not exist;
+          saving the new setup leaves the original file in place.
+          Window placement continues to use the application preferences.</p>
+        <p>The viewer displays numeric scalar channels using their recorded units and engineering conversions.
+          Duplicate names are kept separate. Each signal uses its own group's recorded time master, or sample index
+          if no time master exists. Raw CAN payloads are not decoded into signals. Text, byte-array and array
+          channels are not plotted. <strong>Cancel loading</strong> stops after the current data group;
+          cancelled or failed loads retain the previous view.</p>
+      </section>
       <section id="signals">
         <h2>Find and assign signals</h2>
         <ol>
@@ -127,6 +170,9 @@
         <p>For Bar, Dial, or Arc, choose <strong>Display Range</strong> to set minimum and maximum values and a warning threshold. Dial and Arc also let you set major and minor sectors. Choose <strong>Use Signal Limits</strong> to restore the limits from the signal definition.</p>
         <p>Use the context menu's colour option to change the Bar or Arc colour. When a value crosses its warning threshold, the warning indication flashes.</p>
         <p>To include the legend when copying an oscilloscope image, select <strong>Settings &gt; View &gt; Include Legend in Copied Image</strong> in the workspace, or use the oscilloscope's Settings menu. This preference applies to all oscilloscopes and is remembered between sessions.</p>
+        <p>Press <strong>H</strong>, or right-click a plot and enable <strong>Show horizontal cursor without reference</strong>, to display the active horizontal cursor when the reference cursor is hidden. The setting is saved per plot.</p>
+        <p>In stacked view, cursor values are shown for one signal per pane: the selected signal in its pane, and the first visible signal with data in legend order in other panes.</p>
+        <p>Choose <strong>Settings &gt; View &gt; Signal names on plot</strong> in the workspace to label the selected signal or all visible signals, or hide the labels. Labels follow cursor visibility: they are hidden while the plot is rolling or when the cursors are hidden. They appear to the right of the cursors and value boxes, and may be shortened or hidden if there is not enough room. This preference applies to all oscilloscopes and is remembered between sessions.</p>
         <figure>
           <img src="assets/display_styles.png" alt="MCDlite experiment displaying numeric values, bars, dials, arcs, plots, and characteristic tables">
           <figcaption>Measurements and characteristics can be viewed in different formats across experiment groups.</figcaption>
@@ -141,7 +187,9 @@
         </ol>
         <p>Vehicle, Project, comment, and save path are required. The comment accepts ASCII characters only. Vehicle and Project values are remembered in the workspace for later recordings.</p>
         <p>By default each system creates its own MDF4 recording. Select <strong>Settings &gt; Recording &gt; Save all systems in one MF4 file</strong> to combine them in a single recording, with a separate group for each system. The setting is remembered and takes effect when the next recording starts.</p>
+        <p>After saving, you can open the recording in the MF4 viewer if it is not already open. If several files were saved, select the one to open.</p>
         <p>In combined mode, the recorded signal channels are configured when recording starts. Stop and restart the recording after changing the signal selection.</p>
+        <p>The ECU simulator schedules each DAQ list using its A2L time-based rate. Operating-system scheduling and CAN traffic can still introduce timing jitter.</p>
         <p>DBC recordings include the attached DBC, raw CAN frames, and decoded measurements selected for display. CAN ASC logs remain separate for each system.</p>
         <figure>
           <img src="assets/stop_recorder.png" alt="Stop Recorder dialog with recording metadata and MDF4 save path fields">
@@ -151,17 +199,22 @@
       <section id="shortcuts">
         <h2>Keyboard shortcuts</h2>
         <dl class="shortcuts">
+          <dt><code>F1</code></dt><dd>Show shortcuts for the focused experiment view or MF4 viewer plot or legend. Press Esc to close the help.</dd>
           <dt><code>Ctrl+S</code></dt><dd>Save the workspace.</dd>
           <dt><code>Insert</code></dt><dd>Open Signal Assignment in the experiment.</dd>
           <dt><code>F8</code></dt><dd>Start recording.</dd>
           <dt><code>F9</code></dt><dd>Stop recording and enter save details.</dd>
+          <dt><code>Esc</code></dt><dd>In an oscilloscope, clear the selection and hide the cursors. Click an empty part of the plot or use the left/right arrow keys to show them again.</dd>
+          <dt><code>R</code></dt><dd>In an oscilloscope, toggle the reference cursor. Its last position is remembered; the first time, it starts at the main cursor. Use Ctrl+left/right to move it.</dd>
+          <dt><code>H</code></dt><dd>In a plot, toggle the horizontal cursor when the reference cursor is hidden.</dd>
+          <dt><code>Y</code></dt><dd>In a plot, toggle stacked view.</dd>
         </dl>
       </section>
       <section id="videos">
         <h2>Video walkthroughs</h2>
         <p>Walkthrough recordings are hosted separately from the installer. Links for this version will appear here when available.</p>
       </section>
-      <footer>Help for MCDlite 2.38.</footer>
+      <footer>Help for MCDlite 2.39.</footer>
     </article>
   </main>
 </body>
